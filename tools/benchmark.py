@@ -22,7 +22,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="真值基准：检出率/误报率（分事件类型）")
     parser.add_argument("--json", action="store_true", help="输出机读 JSON")
     parser.add_argument("--check", action="store_true",
-                        help="守门模式：检出率须 100% 且误报 0（不达标 exit 1）")
+                        help="守门模式：检出率须 100%% 且误报 0（不达标 exit 1）")
     args = parser.parse_args(argv)
 
     result = compute_benchmark()
