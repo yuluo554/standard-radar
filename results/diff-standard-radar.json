@@ -1,0 +1,1396 @@
+{
+  "product": "standard-radar",
+  "config": "C:\\Users\\ASUS\\.minimax\\bunny\\spaces\\GitHub-公开项目-Rust-重写-3006807f-044e-4042-ad93-8e1c1ffef181\\artifacts\\rewrite\\standard-radar\\harness\\cases\\standard-radar.json",
+  "summary": {
+    "total": 60,
+    "passed": 60,
+    "failed": 0,
+    "errors": 0
+  },
+  "cases": [
+    {
+      "id": "help-main",
+      "args": [
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 737,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 737,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "help-noargs",
+      "args": [],
+      "python": {
+        "rc": 2,
+        "stdout_len": 737,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 737,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "help-fetch",
+      "args": [
+        "fetch",
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 566,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 566,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "help-snapshot",
+      "args": [
+        "snapshot",
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 331,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 331,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "help-diff",
+      "args": [
+        "diff",
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 388,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 388,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "help-parse",
+      "args": [
+        "parse",
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 285,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 285,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "help-report",
+      "args": [
+        "report",
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 516,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 516,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "help-run",
+      "args": [
+        "run",
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 774,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 774,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "help-selftest",
+      "args": [
+        "selftest",
+        "--help"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 224,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 224,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "usage-parse-missing-arg",
+      "args": [
+        "parse"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 157,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 157,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "usage-report-bad-format",
+      "args": [
+        "report",
+        "--format",
+        "xml"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 252,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 252,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "usage-fetch-bad-source",
+      "args": [
+        "fetch",
+        "--source",
+        "xx"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 241,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 241,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "usage-fetch-bad-int",
+      "args": [
+        "fetch",
+        "--page-size",
+        "abc"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 215,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 215,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "usage-diff-missing-value",
+      "args": [
+        "diff",
+        "--store"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 149,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 149,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "usage-selftest-bogus",
+      "args": [
+        "selftest",
+        "--bogus"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 107,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 107,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "parse-mixed",
+      "args": [
+        "parse",
+        "GB/T 48222-2026",
+        "MH/T1090—2026",
+        "HB 30021—2021",
+        "GB/T 48222-2025",
+        "MH/T 1090-2026",
+        "not-a-std",
+        "GB/T 12345-2020"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 681,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 681,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "parse-family-dash-variants",
+      "args": [
+        "parse",
+        "GB/T 48222-2024",
+        "GB/T 48222—2026",
+        "GB/T48222-2025",
+        "GB 48222-2023"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 397,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 397,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "parse-pending-only",
+      "args": [
+        "parse",
+        "ABC",
+        "GB/T-2026",
+        "GB/T 12345-26"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 187,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 187,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "snapshot-real-capture",
+      "args": [
+        "snapshot",
+        "--store",
+        "stdradar_store"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 88,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 88,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "snapshot-duplicate-round",
+      "args": [
+        "snapshot",
+        "--store",
+        "stdradar_store",
+        "--round",
+        "R0001"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 70,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 70,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "snapshot-missing-round",
+      "args": [
+        "snapshot",
+        "--store",
+        "stdradar_store",
+        "--round",
+        "R9999"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 56,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 56,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "snapshot-no-raw",
+      "args": [
+        "snapshot",
+        "--store",
+        "empty_store"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 62,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 62,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "diff-full-replay",
+      "args": [
+        "diff",
+        "--store",
+        "store_pairs"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 720,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 720,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "diff-full-replay-again",
+      "args": [
+        "diff",
+        "--store",
+        "store_pairs"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 720,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 720,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "diff-span-r1-r3",
+      "args": [
+        "diff",
+        "--store",
+        "store_pairs",
+        "--from",
+        "R1",
+        "--to",
+        "R3"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 694,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 694,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "diff-span-r1-r2",
+      "args": [
+        "diff",
+        "--store",
+        "store_pairs",
+        "--from",
+        "R1",
+        "--to",
+        "R2"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 724,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 724,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "diff-from-without-to",
+      "args": [
+        "diff",
+        "--store",
+        "store_pairs",
+        "--from",
+        "R1"
+      ],
+      "python": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 39,
+        "error": null
+      },
+      "rust": {
+        "rc": 2,
+        "stdout_len": 0,
+        "stderr_len": 39,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "diff-missing-round",
+      "args": [
+        "diff",
+        "--store",
+        "store_pairs",
+        "--from",
+        "R1",
+        "--to",
+        "R9"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 28,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 28,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "diff-single-round-baseline",
+      "args": [
+        "diff",
+        "--store",
+        "store_only_one"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 82,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 82,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "diff-empty-store",
+      "args": [
+        "diff",
+        "--store",
+        "empty_store"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 64,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 64,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "diff-bad-snapshot-json",
+      "args": [
+        "diff",
+        "--store",
+        "store_badsnap"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 163,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 163,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "diff-bad-schema",
+      "args": [
+        "diff",
+        "--store",
+        "store_badschema"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 92,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 92,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "diff-bad-entry",
+      "args": [
+        "diff",
+        "--store",
+        "store_badentry"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 88,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 88,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "diff-real-capture-store",
+      "args": [
+        "diff",
+        "--store",
+        "stdradar_store"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 85,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 85,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "report-both",
+      "args": [
+        "report",
+        "--store",
+        "store_pairs",
+        "--format",
+        "both",
+        "--out",
+        "reports_pair"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 205,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 205,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "report-md-subscription",
+      "args": [
+        "report",
+        "--store",
+        "store_pairs",
+        "--format",
+        "md",
+        "--out",
+        "reports_sub",
+        "--subscriptions",
+        "rules_ok.json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 213,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 213,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "report-html",
+      "args": [
+        "report",
+        "--store",
+        "store_pairs",
+        "--format",
+        "html",
+        "--out",
+        "reports_html"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 157,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 157,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "report-sub-bad-json",
+      "args": [
+        "report",
+        "--store",
+        "store_pairs",
+        "--out",
+        "reports_badsub",
+        "--subscriptions",
+        "rules_bad_json.json"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 154,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 154,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "report-sub-bad-version",
+      "args": [
+        "report",
+        "--store",
+        "store_pairs",
+        "--out",
+        "reports_badv",
+        "--subscriptions",
+        "rules_bad_version.json"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 44,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 44,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "report-sub-bad-groups",
+      "args": [
+        "report",
+        "--store",
+        "store_pairs",
+        "--out",
+        "reports_badg",
+        "--subscriptions",
+        "rules_bad_groups.json"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 45,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 45,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "report-sub-missing-file",
+      "args": [
+        "report",
+        "--store",
+        "store_pairs",
+        "--out",
+        "reports_missing",
+        "--subscriptions",
+        "nope.json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 156,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 156,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "report-empty-store",
+      "args": [
+        "report",
+        "--store",
+        "empty_store",
+        "--out",
+        "reports_empty"
+      ],
+      "python": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 64,
+        "error": null
+      },
+      "rust": {
+        "rc": 1,
+        "stdout_len": 0,
+        "stderr_len": 64,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "report-real-capture-store",
+      "args": [
+        "report",
+        "--store",
+        "stdradar_store",
+        "--format",
+        "both",
+        "--out",
+        "reports_snap"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 210,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 210,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "benchmark-text",
+      "args": [
+        "benchmark"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 731,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 731,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "benchmark-json",
+      "args": [
+        "benchmark",
+        "--json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1117,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1117,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "benchmark-check",
+      "args": [
+        "benchmark",
+        "--check"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 782,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 782,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "benchmark-json-check",
+      "args": [
+        "benchmark",
+        "--json",
+        "--check"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 1168,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 1168,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "verify-ledger",
+      "args": [
+        "verify-ledger"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 55,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 55,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "gen-pairs-check",
+      "args": [
+        "gen-pairs",
+        "--check"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 42,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 42,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "snapshot-generated-raw",
+      "args": [
+        "snapshot",
+        "--store",
+        "store_genraw"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 84,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 84,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "report-generated-raw",
+      "args": [
+        "report",
+        "--store",
+        "store_genraw",
+        "--format",
+        "both",
+        "--out",
+        "reports_genraw"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 212,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 212,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "diff-corpus-4-rounds",
+      "args": [
+        "diff",
+        "--store",
+        "store_corpus"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 13035,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 13035,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "diff-corpus-span",
+      "args": [
+        "diff",
+        "--store",
+        "store_corpus",
+        "--from",
+        "R0001",
+        "--to",
+        "R0004"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 12828,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 12828,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "report-corpus-both",
+      "args": [
+        "report",
+        "--store",
+        "store_corpus",
+        "--format",
+        "both",
+        "--out",
+        "reports_corpus"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 219,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 219,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "report-corpus-example-subscriptions",
+      "args": [
+        "report",
+        "--store",
+        "store_corpus",
+        "--format",
+        "md",
+        "--out",
+        "reports_corpus_sub",
+        "--subscriptions",
+        "data/subscriptions.example.json"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 225,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 225,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "diff-edges",
+      "args": [
+        "diff",
+        "--store",
+        "store_edges"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 555,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 555,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "report-edges-both",
+      "args": [
+        "report",
+        "--store",
+        "store_edges",
+        "--format",
+        "both",
+        "--out",
+        "reports_edges"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 210,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 210,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "diff-scale-1k",
+      "args": [
+        "diff",
+        "--store",
+        "store_scale1k"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 15864,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 15864,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "diff-scale-10k",
+      "args": [
+        "diff",
+        "--store",
+        "store_scale10k"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 157912,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 157912,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    },
+    {
+      "id": "report-scale-10k",
+      "args": [
+        "report",
+        "--store",
+        "store_scale10k",
+        "--format",
+        "both",
+        "--out",
+        "reports_scale10k"
+      ],
+      "python": {
+        "rc": 0,
+        "stdout_len": 223,
+        "stderr_len": 0,
+        "error": null
+      },
+      "rust": {
+        "rc": 0,
+        "stdout_len": 223,
+        "stderr_len": 0,
+        "error": null
+      },
+      "diffs": [],
+      "status": "pass"
+    }
+  ]
+}

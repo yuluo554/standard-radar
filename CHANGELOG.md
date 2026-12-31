@@ -4,6 +4,28 @@
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)，并以 `src/standard_radar/__init__.py` 的
 `__version__` 为**单一来源**（打包元数据动态读取本值，见 [pyproject.toml](pyproject.toml)）。
 
+## [1.1.0] - 2026-12-31
+
+**摘要**：全量 Rust 重写（Wave 1）—— 单二进制 `standard-radar` 替代 Python 包，行为与旧 CLI 逐字节一致（60/60 差分用例 + 75/75 产物文件）；旧 Python 实现保留在 `legacy` 分支（含 174 条 pytest，顺手修掉 Python 3.14 argparse `%` bug）。
+
+### 新增
+
+- **Rust 单二进制实现**（`crates/standard-radar`，复用 vendored `crates/organ-core` 的确定性 JSON/退出码/IO 助手；默认 feature 零第三方依赖，`fetch` feature 启用 `ureq`+`rustls` 网络抓取）。
+  - 子命令：`fetch` / `snapshot` / `diff` / `parse` / `report` / `run` / `selftest`（与 legacy 参数/输出/退出码一致）；
+  - 新增同仓工具子命令：`benchmark`（↔ tools/benchmark.py）、`verify-ledger`（↔ tools/verify_ledger.py）、`gen-pairs`（↔ tools/gen_snapshot_pairs.py）、`capture`（↔ tools/capture_snapshots.py，需 `fetch` feature）。
+- **差分/基准 harness** `harness/`：`prepare_diff.py`（从 legacy 分支抽 oracle + 确定性语料生成）、`gen_corpus.py`、`diff_harness.py`、`compare_workdirs.py`、`bench_harness.py`、`py_inproc_driver.py`（新增 `standard_radar` pure 适配）、`legacy_cli_shim.py`。
+- **CI 双轨**：legacy Python 套件（3.8/3.12，checkout `legacy` 分支）+ Rust fmt/clippy/test（默认与 `fetch` feature）+ 差分字节比对 + 产物比对 + 基准 + 仓库卫生。
+- **性能**：diff 1k/10k/50k 条目 0.033 / 0.400 / 1.928 ms（vs Python 0.77 / 11.49 / 62.04 ms → **23.1× / 28.7× / 32.2×**，落在 17–50× 目标区间，复测区间约 21–39×）；CLI 冷启动 4.11–6.64×（复测 5.65–7.84×，受 Windows 进程创建地板约束）；峰值内存 ~26 MB → ~6 MB。**不承诺 100×**（如实口径见 README / docs/RUST-REWRITE.md）。
+
+### 变更
+
+- `main` 分支移除 Python 源码/测试/工具与 `pyproject.toml`；完整旧实现与 `tools/*.py` 在 `legacy` 分支可复现。
+- `data/`、`docs/`、`plan/` 与旧 tag `v1.0.0` / `v1.0.1` 保持不变；`data/assets-ledger.csv` 14 个资产 sha256 复算一致（`standard-radar verify-ledger`）。
+
+### 修复
+
+- Python 3.14 下 `tools/benchmark.py` 的 argparse help 含裸 `%` 导致 `ValueError: badly formed help string`（legacy 分支已改为 `100%%`；Rust `benchmark` 子命令天然无此问题）。
+
 ## [1.0.1] - 2026-10-20
 
 **摘要**：修正版本口径自述不一致（P1）＋ 文档测试计数同步并加守门 ＋ 元数据与 CI 现代化。

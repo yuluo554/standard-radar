@@ -1,0 +1,581 @@
+{
+  "product": "standard-radar",
+  "description": "Wave 1 Rust rewrite differential cases: legacy Python CLI (legacy branch oracle) vs Rust single binary",
+  "workspace": "../..",
+  "legacy_repos": "../../.work/oracle",
+  "timeout_s": 60,
+  "env": {
+    "PYTHONIOENCODING": "utf-8",
+    "PYTHONUTF8": "1"
+  },
+  "impls": {
+    "python": {
+      "cwd": "{workspace}/.work/py",
+      "cmd": [
+        "python",
+        "{shim}"
+      ],
+      "env": {
+        "PYTHONPATH": "{legacy_repos}/standard-radar/src",
+        "STANDARD_RADAR_LEGACY_REPO": "{legacy_repos}/standard-radar"
+      },
+      "tokens": {
+        "shim": "{workspace}/harness/legacy_cli_shim.py"
+      }
+    },
+    "rust": {
+      "cwd": "{workspace}/.work/rs",
+      "cmd": [
+        "{workspace}/target/release/standard-radar"
+      ],
+      "env": {},
+      "tokens": {}
+    }
+  },
+  "cases": [
+    {
+      "id": "help-main",
+      "args": [
+        "--help"
+      ]
+    },
+    {
+      "id": "help-noargs",
+      "args": []
+    },
+    {
+      "id": "help-fetch",
+      "args": [
+        "fetch",
+        "--help"
+      ]
+    },
+    {
+      "id": "help-snapshot",
+      "args": [
+        "snapshot",
+        "--help"
+      ]
+    },
+    {
+      "id": "help-diff",
+      "args": [
+        "diff",
+        "--help"
+      ]
+    },
+    {
+      "id": "help-parse",
+      "args": [
+        "parse",
+        "--help"
+      ]
+    },
+    {
+      "id": "help-report",
+      "args": [
+        "report",
+        "--help"
+      ]
+    },
+    {
+      "id": "help-run",
+      "args": [
+        "run",
+        "--help"
+      ]
+    },
+    {
+      "id": "help-selftest",
+      "args": [
+        "selftest",
+        "--help"
+      ]
+    },
+    {
+      "id": "usage-parse-missing-arg",
+      "args": [
+        "parse"
+      ]
+    },
+    {
+      "id": "usage-report-bad-format",
+      "args": [
+        "report",
+        "--format",
+        "xml"
+      ]
+    },
+    {
+      "id": "usage-fetch-bad-source",
+      "args": [
+        "fetch",
+        "--source",
+        "xx"
+      ]
+    },
+    {
+      "id": "usage-fetch-bad-int",
+      "args": [
+        "fetch",
+        "--page-size",
+        "abc"
+      ]
+    },
+    {
+      "id": "usage-diff-missing-value",
+      "args": [
+        "diff",
+        "--store"
+      ]
+    },
+    {
+      "id": "usage-selftest-bogus",
+      "args": [
+        "selftest",
+        "--bogus"
+      ]
+    },
+    {
+      "id": "parse-mixed",
+      "args": [
+        "parse",
+        "GB/T 48222-2026",
+        "MH/T1090—2026",
+        "HB 30021—2021",
+        "GB/T 48222-2025",
+        "MH/T 1090-2026",
+        "not-a-std",
+        "GB/T 12345-2020"
+      ]
+    },
+    {
+      "id": "parse-family-dash-variants",
+      "args": [
+        "parse",
+        "GB/T 48222-2024",
+        "GB/T 48222—2026",
+        "GB/T48222-2025",
+        "GB 48222-2023"
+      ]
+    },
+    {
+      "id": "parse-pending-only",
+      "args": [
+        "parse",
+        "ABC",
+        "GB/T-2026",
+        "GB/T 12345-26"
+      ]
+    },
+    {
+      "id": "snapshot-real-capture",
+      "args": [
+        "snapshot",
+        "--store",
+        "stdradar_store"
+      ]
+    },
+    {
+      "id": "snapshot-duplicate-round",
+      "args": [
+        "snapshot",
+        "--store",
+        "stdradar_store",
+        "--round",
+        "R0001"
+      ]
+    },
+    {
+      "id": "snapshot-missing-round",
+      "args": [
+        "snapshot",
+        "--store",
+        "stdradar_store",
+        "--round",
+        "R9999"
+      ]
+    },
+    {
+      "id": "snapshot-no-raw",
+      "args": [
+        "snapshot",
+        "--store",
+        "empty_store"
+      ]
+    },
+    {
+      "id": "diff-full-replay",
+      "args": [
+        "diff",
+        "--store",
+        "store_pairs"
+      ]
+    },
+    {
+      "id": "diff-full-replay-again",
+      "args": [
+        "diff",
+        "--store",
+        "store_pairs"
+      ]
+    },
+    {
+      "id": "diff-span-r1-r3",
+      "args": [
+        "diff",
+        "--store",
+        "store_pairs",
+        "--from",
+        "R1",
+        "--to",
+        "R3"
+      ]
+    },
+    {
+      "id": "diff-span-r1-r2",
+      "args": [
+        "diff",
+        "--store",
+        "store_pairs",
+        "--from",
+        "R1",
+        "--to",
+        "R2"
+      ]
+    },
+    {
+      "id": "diff-from-without-to",
+      "args": [
+        "diff",
+        "--store",
+        "store_pairs",
+        "--from",
+        "R1"
+      ]
+    },
+    {
+      "id": "diff-missing-round",
+      "args": [
+        "diff",
+        "--store",
+        "store_pairs",
+        "--from",
+        "R1",
+        "--to",
+        "R9"
+      ]
+    },
+    {
+      "id": "diff-single-round-baseline",
+      "args": [
+        "diff",
+        "--store",
+        "store_only_one"
+      ]
+    },
+    {
+      "id": "diff-empty-store",
+      "args": [
+        "diff",
+        "--store",
+        "empty_store"
+      ]
+    },
+    {
+      "id": "diff-bad-snapshot-json",
+      "args": [
+        "diff",
+        "--store",
+        "store_badsnap"
+      ]
+    },
+    {
+      "id": "diff-bad-schema",
+      "args": [
+        "diff",
+        "--store",
+        "store_badschema"
+      ]
+    },
+    {
+      "id": "diff-bad-entry",
+      "args": [
+        "diff",
+        "--store",
+        "store_badentry"
+      ]
+    },
+    {
+      "id": "diff-real-capture-store",
+      "args": [
+        "diff",
+        "--store",
+        "stdradar_store"
+      ]
+    },
+    {
+      "id": "report-both",
+      "args": [
+        "report",
+        "--store",
+        "store_pairs",
+        "--format",
+        "both",
+        "--out",
+        "reports_pair"
+      ]
+    },
+    {
+      "id": "report-md-subscription",
+      "args": [
+        "report",
+        "--store",
+        "store_pairs",
+        "--format",
+        "md",
+        "--out",
+        "reports_sub",
+        "--subscriptions",
+        "rules_ok.json"
+      ]
+    },
+    {
+      "id": "report-html",
+      "args": [
+        "report",
+        "--store",
+        "store_pairs",
+        "--format",
+        "html",
+        "--out",
+        "reports_html"
+      ]
+    },
+    {
+      "id": "report-sub-bad-json",
+      "args": [
+        "report",
+        "--store",
+        "store_pairs",
+        "--out",
+        "reports_badsub",
+        "--subscriptions",
+        "rules_bad_json.json"
+      ]
+    },
+    {
+      "id": "report-sub-bad-version",
+      "args": [
+        "report",
+        "--store",
+        "store_pairs",
+        "--out",
+        "reports_badv",
+        "--subscriptions",
+        "rules_bad_version.json"
+      ]
+    },
+    {
+      "id": "report-sub-bad-groups",
+      "args": [
+        "report",
+        "--store",
+        "store_pairs",
+        "--out",
+        "reports_badg",
+        "--subscriptions",
+        "rules_bad_groups.json"
+      ]
+    },
+    {
+      "id": "report-sub-missing-file",
+      "args": [
+        "report",
+        "--store",
+        "store_pairs",
+        "--out",
+        "reports_missing",
+        "--subscriptions",
+        "nope.json"
+      ]
+    },
+    {
+      "id": "report-empty-store",
+      "args": [
+        "report",
+        "--store",
+        "empty_store",
+        "--out",
+        "reports_empty"
+      ]
+    },
+    {
+      "id": "report-real-capture-store",
+      "args": [
+        "report",
+        "--store",
+        "stdradar_store",
+        "--format",
+        "both",
+        "--out",
+        "reports_snap"
+      ]
+    },
+    {
+      "id": "benchmark-text",
+      "args": [
+        "benchmark"
+      ]
+    },
+    {
+      "id": "benchmark-json",
+      "args": [
+        "benchmark",
+        "--json"
+      ]
+    },
+    {
+      "id": "benchmark-check",
+      "args": [
+        "benchmark",
+        "--check"
+      ]
+    },
+    {
+      "id": "benchmark-json-check",
+      "args": [
+        "benchmark",
+        "--json",
+        "--check"
+      ]
+    },
+    {
+      "id": "verify-ledger",
+      "args": [
+        "verify-ledger"
+      ]
+    },
+    {
+      "id": "gen-pairs-check",
+      "args": [
+        "gen-pairs",
+        "--check"
+      ]
+    },
+    {
+      "id": "snapshot-generated-raw",
+      "args": [
+        "snapshot",
+        "--store",
+        "store_genraw"
+      ]
+    },
+    {
+      "id": "report-generated-raw",
+      "args": [
+        "report",
+        "--store",
+        "store_genraw",
+        "--format",
+        "both",
+        "--out",
+        "reports_genraw"
+      ]
+    },
+    {
+      "id": "diff-corpus-4-rounds",
+      "args": [
+        "diff",
+        "--store",
+        "store_corpus"
+      ]
+    },
+    {
+      "id": "diff-corpus-span",
+      "args": [
+        "diff",
+        "--store",
+        "store_corpus",
+        "--from",
+        "R0001",
+        "--to",
+        "R0004"
+      ]
+    },
+    {
+      "id": "report-corpus-both",
+      "args": [
+        "report",
+        "--store",
+        "store_corpus",
+        "--format",
+        "both",
+        "--out",
+        "reports_corpus"
+      ]
+    },
+    {
+      "id": "report-corpus-example-subscriptions",
+      "args": [
+        "report",
+        "--store",
+        "store_corpus",
+        "--format",
+        "md",
+        "--out",
+        "reports_corpus_sub",
+        "--subscriptions",
+        "data/subscriptions.example.json"
+      ]
+    },
+    {
+      "id": "diff-edges",
+      "args": [
+        "diff",
+        "--store",
+        "store_edges"
+      ]
+    },
+    {
+      "id": "report-edges-both",
+      "args": [
+        "report",
+        "--store",
+        "store_edges",
+        "--format",
+        "both",
+        "--out",
+        "reports_edges"
+      ]
+    },
+    {
+      "id": "diff-scale-1k",
+      "args": [
+        "diff",
+        "--store",
+        "store_scale1k"
+      ]
+    },
+    {
+      "id": "diff-scale-10k",
+      "args": [
+        "diff",
+        "--store",
+        "store_scale10k"
+      ]
+    },
+    {
+      "id": "report-scale-10k",
+      "args": [
+        "report",
+        "--store",
+        "store_scale10k",
+        "--format",
+        "both",
+        "--out",
+        "reports_scale10k"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "product": "standard-radar",
+  "config": "C:\\Users\\ASUS\\.minimax\\bunny\\spaces\\GitHub-公开项目-Rust-重写-3006807f-044e-4042-ad93-8e1c1ffef181\\artifacts\\rewrite\\standard-radar\\harness\\cases\\standard-radar-bench.json",
+  "methodology": {
+    "cold": "fresh process per sample (warmup 1 + n), min/median/mean/max, PeakWorkingSet via psapi",
+    "inproc": "process-internal single call (Python main(argv) with stdout=devnull; Rust run() into Vec sink)",
+    "pure": "pack.evaluate(subject, basis) with inputs pre-loaded"
+  },
+  "cases": [
+    {
+      "id": "parse 7 standards (mixed/pending)",
+      "args": [
+        "parse",
+        "GB/T 48222-2026",
+        "MH/T1090—2026",
+        "HB 30021—2021",
+        "GB/T 48222-2025",
+        "MH/T 1090-2026",
+        "GB/T 48222—2024",
+        "bad"
+      ],
+      "cold": {
+        "python": {
+          "n": 10,
+          "min_ms": 137.984,
+          "median_ms": 148.95,
+          "mean_ms": 148.647,
+          "max_ms": 161.015,
+          "peak_ws_max_mb": 25.68,
+          "returncode": 0,
+          "stdout_bytes": 638,
+          "stderr_head": ""
+        },
+        "rust": {
+          "n": 10,
+          "min_ms": 18.893,
+          "median_ms": 22.443,
+          "mean_ms": 23.284,
+          "max_ms": 35.563,
+          "peak_ws_max_mb": 5.77,
+          "returncode": 0,
+          "stdout_bytes": 638,
+          "stderr_head": ""
+        },
+        "speedup": 6.64
+      },
+      "inproc": {
+        "python": {
+          "median_ms": 0.7831,
+          "min_ms": 0.7105,
+          "p90_ms": 1.1409,
+          "mode": "cli",
+          "n": 40,
+          "driver": "python"
+        },
+        "rust": {
+          "mode": "inproc",
+          "n": 40,
+          "median_ms": 0.0105,
+          "min_ms": 0.0101,
+          "p90_ms": 0.0123
+        },
+        "speedup": 74.58
+      }
+    },
+    {
+      "id": "diff --store store_only_one (baseline, reads snapshot JSON)",
+      "args": [
+        "diff",
+        "--store",
+        "store_only_one"
+      ],
+      "cold": {
+        "python": {
+          "n": 10,
+          "min_ms": 144.131,
+          "median_ms": 156.312,
+          "mean_ms": 158.092,
+          "max_ms": 192.212,
+          "peak_ws_max_mb": 26.17,
+          "returncode": 0,
+          "stdout_bytes": 82,
+          "stderr_head": ""
+        },
+        "rust": {
+          "n": 10,
+          "min_ms": 29.413,
+          "median_ms": 38.043,
+          "mean_ms": 38.272,
+          "max_ms": 51.934,
+          "peak_ws_max_mb": 5.97,
+          "returncode": 0,
+          "stdout_bytes": 82,
+          "stderr_head": ""
+        },
+        "speedup": 4.11
+      },
+      "inproc": {
+        "python": {
+          "median_ms": 1.4031,
+          "min_ms": 1.0182,
+          "p90_ms": 2.8614,
+          "mode": "cli",
+          "n": 40,
+          "driver": "python"
+        },
+        "rust": {
+          "mode": "inproc",
+          "n": 40,
+          "median_ms": 0.2319,
+          "min_ms": 0.1516,
+          "p90_ms": 0.3129
+        },
+        "speedup": 6.05
+      }
+    },
+    {
+      "id": "report --store store_only_one --format md",
+      "args": [
+        "report",
+        "--store",
+        "store_only_one",
+        "--format",
+        "md",
+        "--out",
+        "bench_reports"
+      ],
+      "cold": {
+        "python": {
+          "n": 5,
+          "min_ms": 159.022,
+          "median_ms": 184.52,
+          "mean_ms": 180.714,
+          "max_ms": 197.636,
+          "peak_ws_max_mb": 26.33,
+          "returncode": 0,
+          "stdout_bytes": 154,
+          "stderr_head": ""
+        },
+        "rust": {
+          "n": 5,
+          "min_ms": 33.267,
+          "median_ms": 38.422,
+          "mean_ms": 39.311,
+          "max_ms": 46.661,
+          "peak_ws_max_mb": 6.1,
+          "returncode": 0,
+          "stdout_bytes": 154,
+          "stderr_head": ""
+        },
+        "speedup": 4.8
+      },
+      "inproc": {
+        "python": {
+          "median_ms": 2.0419,
+          "min_ms": 1.8165,
+          "p90_ms": 2.676,
+          "mode": "cli",
+          "n": 20,
+          "driver": "python"
+        },
+        "rust": {
+          "mode": "inproc",
+          "n": 20,
+          "median_ms": 0.7143,
+          "min_ms": 0.5266,
+          "p90_ms": 0.9421
+        },
+        "speedup": 2.86
+      }
+    }
+  ],
+  "pure": [
+    {
+      "id": "diff_entries 1k entries (10% changed)",
+      "n": 200,
+      "python": {
+        "median_ms": 0.7706,
+        "min_ms": 0.6552,
+        "p90_ms": 1.5957,
+        "mode": "pure",
+        "n": 200,
+        "driver": "python"
+      },
+      "rust": {
+        "mode": "pure",
+        "n": 200,
+        "median_ms": 0.0334,
+        "min_ms": 0.031,
+        "p90_ms": 0.0367
+      },
+      "speedup": 23.07
+    },
+    {
+      "id": "diff_entries 10k entries (10% changed)",
+      "n": 50,
+      "python": {
+        "median_ms": 11.4883,
+        "min_ms": 8.4905,
+        "p90_ms": 14.4476,
+        "mode": "pure",
+        "n": 50,
+        "driver": "python"
+      },
+      "rust": {
+        "mode": "pure",
+        "n": 50,
+        "median_ms": 0.3997,
+        "min_ms": 0.341,
+        "p90_ms": 0.7977
+      },
+      "speedup": 28.74
+    },
+    {
+      "id": "diff_entries 50k entries (10% changed)",
+      "n": 20,
+      "python": {
+        "median_ms": 62.0365,
+        "min_ms": 57.0457,
+        "p90_ms": 76.7825,
+        "mode": "pure",
+        "n": 20,
+        "driver": "python"
+      },
+      "rust": {
+        "mode": "pure",
+        "n": 20,
+        "median_ms": 1.9281,
+        "min_ms": 1.7359,
+        "p90_ms": 3.6947
+      },
+      "speedup": 32.17
+    },
+    {
+      "id": "compute_benchmark (truth fixture recompute)",
+      "n": 100,
+      "python": {
+        "median_ms": 1.6411,
+        "min_ms": 1.4036,
+        "p90_ms": 3.1373,
+        "mode": "pure",
+        "n": 100,
+        "driver": "python"
+      },
+      "rust": {
+        "mode": "pure",
+        "n": 100,
+        "median_ms": 0.4419,
+        "min_ms": 0.3529,
+        "p90_ms": 0.7247
+      },
+      "speedup": 3.71
+    }
+  ],
+  "spawn_floor": {
+    "python_noop": {
+      "n": 20,
+      "min_ms": 27.47,
+      "median_ms": 33.45,
+      "peak_ws_max_mb": 12.05
+    },
+    "python_import_json": {
+      "n": 20,
+      "min_ms": 46.58,
+      "median_ms": 62.26,
+      "peak_ws_max_mb": 16.55
+    },
+    "node_noop": {
+      "n": 20,
+      "min_ms": 71.6,
+      "median_ms": 81.68,
+      "peak_ws_max_mb": 33.9
+    },
+    "rust_list": {
+      "n": 30,
+      "min_ms": 9.6,
+      "median_ms": 18.09,
+      "peak_ws_max_mb": 4.86
+    },
+    "cmd_noop": {
+      "n": 20,
+      "min_ms": 16.34,
+      "median_ms": 19.03,
+      "peak_ws_max_mb": 5.41
+    }
+  },
+  "notes": [
+    "冷启动口径：每次新进程（subprocess.Popen），1 次预热 + n 次，取 min/median/max，PeakWorkingSet 由 psapi.GetProcessMemoryInfo 取得（沿用 baselines/measure.py）。",
+    "进程内口径：Python 导入 CLI 模块后循环调用 main(argv)、stdout 重定向到 devnull；Rust 循环调用进程内入口写入内存 sink（不含进程创建）；n 次取中位（沿用 baselines/inproc_rules.py）。",
+    "纯计算口径：只调用 pack.evaluate(subject, basis)，输入 JSON 预先读入；Python/Rust 各自 n 次取中位（沿用 baselines/inproc_pure.py）。",
+    "倍数列 = python 中位耗时 / rust 中位耗时（>1 表示 Rust 更快）。",
+    "Windows 进程创建地板（harness/reference/spawn_floors.json，Phase-1 实测）：Rust 极小二进制冷启动 min 9.60 / 中位 18.09 ms（峰值 WS 4.86 MB）；python -c pass min 27.47 / 中位 33.45 ms；python -c 'import json,argparse,hashlib,re,unicodedata' min 46.58 / 中位 62.26 ms；cmd /c echo min 16.34 / 中位 19.03 ms。因此 CLI 冷启动端到端最多约 8–15×（Python→Rust），不能把解释器启动包装成算法 100×。"
+  ]
+}

@@ -1,0 +1,176 @@
+   Compiling standard-radar v1.1.0 (C:\Users\ASUS\.minimax\bunny\spaces\GitHub-公开项目-Rust-重写-3006807f-044e-4042-ad93-8e1c1ffef181\artifacts\rewrite\standard-radar\crates\standard-radar)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.46s
+     Running unittests src\lib.rs (C:\Users\ASUS\.minimax\bunny\spaces\GitHub-公开项目-Rust-重写-3006807f-044e-4042-ad93-8e1c1ffef181\artifacts\rewrite\standard-radar\target\debug\deps\organ_core-46c351884f862a76.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (C:\Users\ASUS\.minimax\bunny\spaces\GitHub-公开项目-Rust-重写-3006807f-044e-4042-ad93-8e1c1ffef181\artifacts\rewrite\standard-radar\target\debug\deps\standard_radar-971b64383e14c202.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (C:\Users\ASUS\.minimax\bunny\spaces\GitHub-公开项目-Rust-重写-3006807f-044e-4042-ad93-8e1c1ffef181\artifacts\rewrite\standard-radar\target\debug\deps\standard_radar-18b71b4b7ae84c32.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\cli_pipeline.rs (C:\Users\ASUS\.minimax\bunny\spaces\GitHub-公开项目-Rust-重写-3006807f-044e-4042-ad93-8e1c1ffef181\artifacts\rewrite\standard-radar\target\debug\deps\cli_pipeline-576b7130f836c98b.exe)
+
+running 20 tests
+test help_flag_exits_0_same_text ... ok
+test no_args_prints_help_and_exits_2 ... ok
+test helper_exports_exist ... ok
+test fetch_and_run_need_fetch_feature_in_offline_build ... ok
+test parse_command_output ... ok
+test options_accept_equals_form_and_verbose ... ok
+test subcommand_help_texts ... ok
+test unknown_command_exits_2 ... ok
+test version_flag ... ok
+test usage_errors_match_argparse_shape ... ok
+test selftest_ok_and_fail ... ok
+test report_error_paths ... ok
+test report_positional_and_option_ordering_is_lenient ... ok
+test snapshot_error_paths_for_bad_pages ... ok
+test diff_error_paths ... ok
+test report_writes_md_and_html_with_expected_content ... ok
+test diff_full_replay_and_span_and_baseline ... ok
+test report_repeated_diff_is_idempotent ... ok
+test report_subscription_filtering_and_rule_errors ... ok
+test snapshot_from_real_capture_pages ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests\diffing_states_stdno.rs (C:\Users\ASUS\.minimax\bunny\spaces\GitHub-公开项目-Rust-重写-3006807f-044e-4042-ad93-8e1c1ffef181\artifacts\rewrite\standard-radar\target\debug\deps\diffing_states_stdno-a23001bca2dbf2a6.exe)
+
+running 27 tests
+test countdown_days_math ... ok
+test entry_in_second_round_reports_new ... ok
+test events_to_json_key_order_is_frozen ... ok
+test extra_and_source_lib_changes_are_not_diffed ... ok
+test every_whitelisted_field_change_is_reported ... ok
+test first_round_produces_no_new_events ... ok
+test parse_date_formats_and_invalid_values ... ok
+test one_round_missing_is_not_reported ... ok
+test normalize_rules ... ok
+test inline_str_roundtrip ... ok
+test parse_all_and_latest_of ... ok
+test parse_stdno_basic_and_variants ... ok
+test parse_stdno_pending_forms_preserve_raw ... ok
+test fixture_span_r1_to_r3_matches_truth_events ... ok
+test reappearing_entry_resets_pending_disappearance ... ok
+test pending_side_changes_are_not_reported ... ok
+test round_ids_length_mismatch_is_an_error ... ok
+test fixture_sequence_matches_truth_events ... ok
+test single_round_is_baseline_no_events ... ok
+test soon_bucket_conditions_and_threshold ... ok
+test sorted_core_matches_btreemap_api ... ok
+test state_transitions_detect_changes_and_order ... ok
+test sorted_rounds_and_span_match_wrappers ... ok
+test two_rounds_missing_is_reported_and_counter_cleared ... ok
+test version_series_groups_by_family_and_orders_by_year ... ok
+test span_excludes_entry_that_is_absent_on_both_ends ... ok
+test generated_large_diff_has_expected_event_counts ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\fetch_adapters.rs (C:\Users\ASUS\.minimax\bunny\spaces\GitHub-公开项目-Rust-重写-3006807f-044e-4042-ad93-8e1c1ffef181\artifacts\rewrite\standard-radar\target\debug\deps\fetch_adapters-0f9db120ab438fcd.exe)
+
+running 12 tests
+test echo_mismatch_is_parse_failure ... ok
+test gb_mapping_frozen_v1 ... ok
+test hb_mapping_dept_and_variants ... ok
+test gb_mapping_keeps_unknown_fields_and_skips_bad_rows ... ok
+test pagination_multi_page_stops_when_total_reached ... ok
+test sleep_is_called_between_pages_with_min_interval ... ok
+test truncated_when_max_pages_reached ... ok
+test run_fetch_source_single_lib_round_meta_lists_one_source ... ok
+test snapshot_maps_generated_pages_and_skips_bad_rows ... ok
+test run_fetch_isolates_single_lib_failure_and_increments_rounds ... ok
+test run_fetch_success_writes_raw_meta_and_round_meta ... ok
+test full_pipeline_with_injected_pages_two_rounds ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\models_tools.rs (C:\Users\ASUS\.minimax\bunny\spaces\GitHub-公开项目-Rust-重写-3006807f-044e-4042-ad93-8e1c1ffef181\artifacts\rewrite\standard-radar\target\debug\deps\models_tools-eaa97c45401efe6a.exe)
+
+running 13 tests
+test date_roundtrip_and_validation ... ok
+test dumps_default_matches_python_json_dumps ... ok
+test entry_constants ... ok
+test entry_long_fields_spill_out_of_inline_buffer ... ok
+test entry_getters_setters_and_json_roundtrip ... ok
+test entry_from_json_errors_match_python_repr_shape ... ok
+test entry_none_vs_empty_string_are_distinct ... ok
+test html_escape_quote_true ... ok
+test padding_counts_code_points ... ok
+test sha256_known_vectors ... ok
+test gen_pairs_check_passes_on_repo_data ... ok
+test local_now_parts_is_sane ... ok
+test gen_pairs_write_reproduces_frozen_bytes_in_temp_tree ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\report_subscribe.rs (C:\Users\ASUS\.minimax\bunny\spaces\GitHub-公开项目-Rust-重写-3006807f-044e-4042-ad93-8e1c1ffef181\artifacts\rewrite\standard-radar\target\debug\deps\report_subscribe-c1a40b26865cd3d4.exe)
+
+running 22 tests
+test countdown_group_consumes_soon_bucket_for_all_entries ... ok
+test countdown_items_are_ordered_by_std_id ... ok
+test countdown_soon_hint_absent_when_far_away ... ok
+test empty_model_renders_stable ... ok
+test empty_rules_means_all ... ok
+test dedupe_events_keeps_first_and_distinct_round_pairs ... ok
+test field_changed_state_without_transition_falls_back_to_field_group ... ok
+test example_rules_file_loads ... ok
+test filter_entries_first_group_wins ... ok
+test html_is_self_contained_no_external_links ... ok
+test html_escapes_content ... ok
+test markdown_and_html_share_sections_and_titles ... ok
+test pending_display_for_new_items ... ok
+test load_rules_missing_file_returns_none ... ok
+test load_rules_and_match_semantics ... ok
+test model_groups_and_transition_priority ... ok
+test renderers_are_deterministic ... ok
+test today_none_does_not_read_clock_or_countdown ... ok
+test state_transition_on_other_round_pair_does_not_suppress_field_change ... ok
+test match_entry_is_stable_across_repeats ... ok
+test rules_name_defaults_and_missing_version_null ... ok
+test bad_rules_raise_rule_error_with_legacy_messages ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\snapshot_bench_tools.rs (C:\Users\ASUS\.minimax\bunny\spaces\GitHub-公开项目-Rust-重写-3006807f-044e-4042-ad93-8e1c1ffef181\artifacts\rewrite\standard-radar\target\debug\deps\snapshot_bench_tools-e825b43176f478c2.exe)
+
+running 14 tests
+test event_key_treats_absent_and_null_alike ... ok
+test entries_by_id_rejects_duplicates ... ok
+test benchmark_missing_files_is_error ... ok
+test benchmark_matches_truth_metrics ... ok
+test init_store_creates_layout_and_meta_once ... ok
+test save_round_refuses_to_overwrite ... ok
+test load_round_error_paths ... ok
+test next_round_id_scans_snapshots_and_raw ... ok
+test benchmark_tool_json_matches_compute_and_check_passes ... ok
+test events_append_only_and_read_filter ... ok
+test load_rounds_sorted_and_filters_names ... ok
+test save_and_load_round_roundtrip_byte_stable ... ok
+test ledger_verify_on_repo_data_passes ... ok
+test ledger_detects_tamper_and_missing_and_rebuild_reproduces ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+   Doc-tests organ_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests standard_radar
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

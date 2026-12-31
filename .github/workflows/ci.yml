@@ -12,26 +12,141 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    name: ${{ matrix.os }} / py${{ matrix.python-version }}
-    runs-on: ${{ matrix.os }}
+  legacy-python:
+    name: legacy python ${{ matrix.python-version }}
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-latest]
         python-version: ["3.8", "3.12"]
     env:
-      PYTHONUTF8: "1"   # 编码三通路之三：救"不是我们敲的命令"（见 plan/03 §五）
+      PYTHONUTF8: "1"
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - name: Checkout legacy branch (original Python implementation)
+        uses: actions/checkout@v4
+        with:
+          ref: legacy
+          path: legacy-src
+      - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install
-        run: python -m pip install -e ".[dev]"
-      - name: Run tests
-        run: python -m pytest
-      - name: Smoke python -m form
-        run: python -m standard_radar selftest
-      - name: Smoke console script form
-        run: standard-radar selftest
+      - name: Install (editable) + tests
+        working-directory: legacy-src
+        run: |
+          python -m pip install -e ".[dev]"
+          python -m pytest
+      - name: Smoke python -m and console script
+        working-directory: legacy-src
+        run: |
+          python -m standard_radar selftest
+          standard-radar selftest
+
+  rust:
+    name: rust fmt / clippy / test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Format check (standard-radar crate)
+        run: cargo fmt -p standard-radar -- --check
+      - name: Clippy (default features)
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Clippy (fetch feature)
+        run: cargo clippy --all-targets --features fetch -- -D warnings
+      - name: Tests (default features)
+        run: cargo test
+      - name: Tests (fetch feature)
+        run: cargo test --features fetch
+      - name: Release build (+ examples)
+        run: cargo build --release --examples
+
+  differential:
+    name: differential bytes (legacy vs rust)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout legacy branch (oracle)
+        uses: actions/checkout@v4
+        with:
+          ref: legacy
+          path: legacy-src
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build release + bench driver
+        run: cargo build --release --examples
+      - name: Prepare oracle + generated corpus
+        run: python harness/prepare_diff.py --legacy-src "$GITHUB_WORKSPACE/legacy-src"
+      - name: CLI differential harness (stdout/stderr/exit code)
+        run: |
+          python harness/diff_harness.py --config harness/cases/standard-radar.json \
+            --json results/diff-standard-radar.json --md results/diff-standard-radar.md
+      - name: Artifact comparison (files written by both sides)
+        run: |
+          python harness/compare_workdirs.py \
+            --json results/artifacts-compare.json --md results/artifacts-compare.md
+      - name: Upload differential reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: differential-reports
+          path: |
+            results/diff-standard-radar.json
+            results/diff-standard-radar.md
+            results/artifacts-compare.json
+            results/artifacts-compare.md
+
+  bench:
+    name: benchmark (cold / inproc / pure)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout legacy branch (oracle)
+        uses: actions/checkout@v4
+        with:
+          ref: legacy
+          path: legacy-src
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build release + bench driver
+        run: cargo build --release --examples
+      - name: Prepare oracle + corpus
+        run: python harness/prepare_diff.py --legacy-src "$GITHUB_WORKSPACE/legacy-src"
+      - name: Run benchmark harness
+        run: |
+          python harness/bench_harness.py --config harness/cases/standard-radar-bench.json \
+            --json results/bench-standard-radar.json --md results/bench-standard-radar.md
+      - name: Upload benchmark reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench-reports
+          path: |
+            results/bench-standard-radar.json
+            results/bench-standard-radar.md
+
+  hygiene:
+    name: repo hygiene (no secrets / large files / build artifacts)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tracked files must not include build artifacts or env files
+        run: |
+          if git ls-files | grep -E '(^|/)(target|\.work)/|\.(whl|zip|exe|dll|pdb|pyc)$|(^|/)\.env$'; then
+            echo "forbidden tracked file detected" >&2
+            exit 1
+          fi
+      - name: No tracked file larger than 1 MiB
+        run: |
+          bad=0
+          while IFS= read -r f; do
+            size=$(stat -c%s "$f")
+            if [ "$size" -gt 1048576 ]; then
+              echo "large tracked file: $f ($size bytes)" >&2
+              bad=1
+            fi
+          done < <(git ls-files)
+          exit $bad
