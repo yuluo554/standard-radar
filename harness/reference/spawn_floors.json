@@ -1,0 +1,57 @@
+{
+  "python_noop": {
+    "n": 20,
+    "min_s": 0.027466999992611818,
+    "median_s": 0.033446099994762335,
+    "mean_s": 0.034022645001095954,
+    "max_s": 0.04526790000090841,
+    "peak_ws_max_mb": 12.05,
+    "returncode": 0,
+    "stdout_head": "",
+    "stderr_head": ""
+  },
+  "python_import_json": {
+    "n": 20,
+    "min_s": 0.04657679999945685,
+    "median_s": 0.06226234999485314,
+    "mean_s": 0.06285914000109187,
+    "max_s": 0.08131210001010913,
+    "peak_ws_max_mb": 16.55,
+    "returncode": 0,
+    "stdout_head": "",
+    "stderr_head": ""
+  },
+  "node_noop": {
+    "n": 20,
+    "min_s": 0.07160399999702349,
+    "median_s": 0.08168275000207359,
+    "mean_s": 0.08760660999832907,
+    "max_s": 0.12819719999970403,
+    "peak_ws_max_mb": 33.9,
+    "returncode": 0,
+    "stdout_head": "",
+    "stderr_head": ""
+  },
+  "rust_list": {
+    "n": 30,
+    "min_s": 0.009601500001735985,
+    "median_s": 0.018093350001436193,
+    "mean_s": 0.01808371666605429,
+    "max_s": 0.027385199995478615,
+    "peak_ws_max_mb": 4.86,
+    "returncode": 0,
+    "stdout_head": "probe 0.1.0 list\n",
+    "stderr_head": ""
+  },
+  "cmd_noop": {
+    "n": 20,
+    "min_s": 0.01634109999577049,
+    "median_s": 0.019031850002647843,
+    "mean_s": 0.021344060000410538,
+    "max_s": 0.030834200006211177,
+    "peak_ws_max_mb": 5.41,
+    "returncode": 0,
+    "stdout_head": "hi\r\n",
+    "stderr_head": ""
+  }
+}

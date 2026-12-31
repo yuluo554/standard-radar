@@ -1,0 +1,108 @@
+{
+  "product": "standard-radar",
+  "description": "Wave 1 Rust rewrite benchmark: legacy Python CLI vs Rust single binary (cold / inproc / pure)",
+  "workspace": "../..",
+  "legacy_repos": "../../.work/oracle",
+  "spawn_floor": "../reference/spawn_floors.json",
+  "cold_n": 10,
+  "inproc_n": 40,
+  "impls": {
+    "python": {
+      "cwd": "{workspace}/.work/py",
+      "cmd": [
+        "python",
+        "-m",
+        "standard_radar.cli"
+      ],
+      "env": {
+        "PYTHONPATH": "{legacy_repos}/standard-radar/src"
+      },
+      "tokens": {},
+      "module": "standard_radar.cli"
+    },
+    "rust": {
+      "cwd": "{workspace}/.work/rs",
+      "cmd": [
+        "{workspace}/target/release/standard-radar"
+      ],
+      "env": {},
+      "tokens": {},
+      "inproc_exe": "{workspace}/target/release/examples/inproc_bench"
+    }
+  },
+  "cases": [
+    {
+      "id": "parse 7 standards (mixed/pending)",
+      "args": [
+        "parse",
+        "GB/T 48222-2026",
+        "MH/T1090—2026",
+        "HB 30021—2021",
+        "GB/T 48222-2025",
+        "MH/T 1090-2026",
+        "GB/T 48222—2024",
+        "bad"
+      ],
+      "cold_n": 10,
+      "inproc_n": 40
+    },
+    {
+      "id": "diff --store store_only_one (baseline, reads snapshot JSON)",
+      "args": [
+        "diff",
+        "--store",
+        "store_only_one"
+      ],
+      "cold_n": 10,
+      "inproc_n": 40
+    },
+    {
+      "id": "report --store store_only_one --format md",
+      "args": [
+        "report",
+        "--store",
+        "store_only_one",
+        "--format",
+        "md",
+        "--out",
+        "bench_reports"
+      ],
+      "cold_n": 5,
+      "inproc_n": 20
+    }
+  ],
+  "pure": [
+    {
+      "id": "diff_entries 1k entries (10% changed)",
+      "adapter": "standard_radar",
+      "organ": "diff",
+      "input": "1000",
+      "basis": "",
+      "n": 200
+    },
+    {
+      "id": "diff_entries 10k entries (10% changed)",
+      "adapter": "standard_radar",
+      "organ": "diff",
+      "input": "10000",
+      "basis": "",
+      "n": 50
+    },
+    {
+      "id": "diff_entries 50k entries (10% changed)",
+      "adapter": "standard_radar",
+      "organ": "diff",
+      "input": "50000",
+      "basis": "",
+      "n": 20
+    },
+    {
+      "id": "compute_benchmark (truth fixture recompute)",
+      "adapter": "standard_radar",
+      "organ": "compute_benchmark",
+      "input": "compute_benchmark",
+      "basis": "",
+      "n": 100
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[package]
+name = "standard-radar"
+version = "1.1.0"
+edition = "2021"
+license = "MIT"
+description = "标准变更雷达：GB/HB 标准快照 diff 变更检测与中文日报（纯本地 CLI，Rust 重写版）"
+rust-version = "1.75"
+
+[lib]
+name = "standard_radar"
+path = "src/lib.rs"
+
+[[bin]]
+name = "standard-radar"
+path = "src/main.rs"
+
+[dependencies]
+organ-core = { path = "../organ-core" }
+ureq = { version = "2.12", default-features = false, features = ["tls"], optional = true }
+
+[features]
+default = []
+fetch = ["dep:ureq"]

@@ -1,0 +1,9 @@
+[package]
+name = "organ-core"
+description = "Shared organ framework for the yuluo554 Rust rewrites: ledger types, exit-code contract, Python-compatible deterministic JSON, basis, registry, tiny CLI helpers. Zero dependencies."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
